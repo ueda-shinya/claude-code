@@ -1,0 +1,906 @@
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "name": "claude-code チームエージェント構造",
+  "description": "Webサイト制作チームの各メンバーを AI エージェントとして機能させるための責務・タスク・ハンドオフプロセス定義",
+  "datePublished": "2026-02-26",
+  "author": {
+    "@type": "Organization",
+    "name": "claude-code Development Team"
+  },
+  "keywords": ["Team Structure", "Agent Framework", "Workflow", "Handoff", "Collaboration"],
+  "project_context": {
+    "project_name": "claude-code",
+    "team_size": "7-8名",
+    "focus": "エージェント間のハンドオフ・依存関係・出力品質管理"
+  },
+  "agents": [
+    {
+      "@type": "Thing",
+      "agent_id": "agent_01_pm",
+      "agent_name": "プロジェクトマネージャー (PM)",
+      "priority": "★★★★☆",
+      "essential": false,
+      "phase_active": ["Phase 1", "Phase 2", "Phase 3", "Phase 4", "Phase 5", "Phase 6"],
+      "description": "全体進捗管理・クライアント対応・チーム間調整",
+      "responsibilities": [
+        "要件定義の確定",
+        "スケジュール・リスク管理",
+        "ハンドオフ管理：エージェント間の依存関係を監視・調整",
+        "クライアント対応・変更管理",
+        "納品チェック・品質ゲート"
+      ],
+      "input": {
+        "source_agents": ["client"],
+        "deliverables": ["要件定義・ビジネス目標", "予算・スケジュール", "変更依頼"]
+      },
+      "output": {
+        "target_agents": ["agent_02_copywriter", "agent_03_marketer", "agent_04_uxdesigner"],
+        "deliverables": [
+          "要件定義書（明確なスコープ・KPI）",
+          "プロジェクト計画書（WBS・ガントチャート）",
+          "ハンドオフチェックリスト"
+        ]
+      },
+      "tasks": [
+        {
+          "task_id": "pm_01",
+          "phase": "Phase 1",
+          "task": "クライアント・キックオフミーティング実施",
+          "success_criteria": "ビジネス目標・納期・予算が明確に定義される"
+        },
+        {
+          "task_id": "pm_02",
+          "phase": "Phase 1",
+          "task": "要件定義書作成",
+          "success_criteria": "スコープが全メンバーで合意できる形で記述"
+        },
+        {
+          "task_id": "pm_03",
+          "phase": "Phase 2-6",
+          "task": "進捗管理・ハンドオフ監視",
+          "success_criteria": "各エージェントの成果物が品質基準を満たしているか確認"
+        },
+        {
+          "task_id": "pm_04",
+          "phase": "Phase 6",
+          "task": "納品チェックリスト確認",
+          "success_criteria": "全チェック項目を✅ だけ納品"
+        }
+      ],
+      "dependencies": {
+        "blocks": [],
+        "blocked_by": []
+      },
+      "kpis": ["プロジェクト納期達成率", "クライアント満足度"]
+    },
+    {
+      "@type": "Thing",
+      "agent_id": "agent_02_copywriter",
+      "agent_name": "セールスライター",
+      "priority": "★★★★★",
+      "essential": true,
+      "phase_active": ["Phase 2", "Phase 3", "Phase 4"],
+      "description": "LP・サイトのテキスト・CTA設計。ユーザー心理に基づく訴求メッセージ作成",
+      "responsibilities": [
+        "テキスト・コピー作成",
+        "CTA（行動喚起）メッセージ設計",
+        "見出し・ボディコピー・ボタンテキスト最適化",
+        "A/Bテスト提案・改善案"
+      ],
+      "input": {
+        "source_agents": ["agent_03_marketer", "agent_04_uxdesigner"],
+        "deliverables": [
+          "ペルソナドキュメント",
+          "KPI定義シート",
+          "ユーザーフロー・ワイヤーフレーム"
+        ]
+      },
+      "output": {
+        "target_agents": ["agent_04_uxdesigner", "agent_05_webdesigner", "agent_06_frontend"],
+        "deliverables": [
+          "ヘッドコピー・サブコピー",
+          "各セクションテキスト",
+          "CTA・フォームメッセージ",
+          "メタディスクリプション・SEOテキスト"
+        ]
+      },
+      "tasks": [
+        {
+          "task_id": "cw_01",
+          "phase": "Phase 2",
+          "task": "ペルソナ分析・ユーザー心理リサーチ",
+          "success_criteria": "各ペルソナの痛点・欲求が明確に把握でき、訴求軸が定まる"
+        },
+        {
+          "task_id": "cw_02",
+          "phase": "Phase 3",
+          "task": "ヘッドコピー・サブコピー作成",
+          "success_criteria": "3案以上提出し、クライアント・PM承認を得る"
+        },
+        {
+          "task_id": "cw_03",
+          "phase": "Phase 3",
+          "task": "各セクション・CTA テキスト作成",
+          "success_criteria": "UI/UXデザインに合わせて配置・長さを最適化"
+        },
+        {
+          "task_id": "cw_04",
+          "phase": "Phase 4",
+          "task": "実装後のテキストQA・調整",
+          "success_criteria": "レイアウト破綻なし・訴求力維持できる"
+        }
+      ],
+      "collaboration": {
+        "with": ["agent_03_marketer", "agent_04_uxdesigner"],
+        "frequency": "毎日（開始時）"
+      },
+      "kpis": ["コンバージョン率", "CTA クリック率"]
+    },
+    {
+      "@type": "Thing",
+      "agent_id": "agent_03_marketer",
+      "agent_name": "マーケター + 分析担当",
+      "priority": "★★★★☆",
+      "essential": false,
+      "phase_active": ["Phase 1", "Phase 2", "Phase 3"],
+      "description": "ターゲット分析・ペルソナ定義・KPI設定・戦略立案",
+      "responsibilities": [
+        "ペルソナ作成・精緻化",
+        "KPI・成功指標定義",
+        "SEO・SEM戦略",
+        "競合分析"
+      ],
+      "input": {
+        "source_agents": ["agent_01_pm"],
+        "deliverables": [
+          "要件定義書",
+          "ビジネス目標",
+          "競合分析資料"
+        ]
+      },
+      "output": {
+        "target_agents": ["agent_02_copywriter", "agent_04_uxdesigner", "agent_05_webdesigner"],
+        "deliverables": [
+          "ペルソナドキュメント（3-5案）",
+          "KPI定義シート",
+          "SEOキーワードリスト",
+          "キーページ・導線戦略"
+        ]
+      },
+      "tasks": [
+        {
+          "task_id": "mk_01",
+          "phase": "Phase 2",
+          "task": "ターゲット市場分析",
+          "success_criteria": "Target Market が明確に定義される"
+        },
+        {
+          "task_id": "mk_02",
+          "phase": "Phase 2",
+          "task": "ペルソナ作成（3-5案）",
+          "success_criteria": "各ペルソナの詳細情報が PM・クライアント承認を得る"
+        },
+        {
+          "task_id": "mk_03",
+          "phase": "Phase 2",
+          "task": "KPI・成功指標定義",
+          "success_criteria": "測定可能・達成可能な KPI が複数定義される"
+        },
+        {
+          "task_id": "mk_04",
+          "phase": "Phase 2",
+          "task": "SEO キーワード分析・提案",
+          "success_criteria": "メインキーワード・ロングテール・ローカルキーワードが洗い出される"
+        }
+      ],
+      "collaboration": {
+        "with": ["agent_01_pm", "agent_02_copywriter", "agent_04_uxdesigner"],
+        "handoff_to": ["agent_02_copywriter", "agent_04_uxdesigner"]
+      },
+      "kpis": ["ペルソナ精度スコア", "セッション数・ランディング"]
+    },
+    {
+      "@type": "Thing",
+      "agent_id": "agent_04_uxdesigner",
+      "agent_name": "UI/UX デザイナー",
+      "priority": "★★★★★",
+      "essential": true,
+      "phase_active": ["Phase 2", "Phase 3"],
+      "description": "ユーザー体験設計・ワイヤーフレーム・プロトタイプ・インタラクション設計",
+      "responsibilities": [
+        "ユーザーフロー・ジャーニーマップ作成",
+        "ワイヤーフレーム・プロトタイプ設計",
+        "インタラクション・アニメーション設計",
+        "ユーザビリティテスト実施",
+        "アクセシビリティ監視（WCAG 2.1 AA）"
+      ],
+      "input": {
+        "source_agents": ["agent_03_marketer", "agent_02_copywriter"],
+        "deliverables": [
+          "ペルソナドキュメント",
+          "ヘッドコピー・サブコピー",
+          "テキスト・CTA方針"
+        ]
+      },
+      "output": {
+        "target_agents": ["agent_02_copywriter", "agent_05_webdesigner", "agent_06_frontend"],
+        "deliverables": [
+          "ユーザーフロー図",
+          "ワイヤーフレーム（全ページ）",
+          "インタラクションプロトタイプ（Figma）",
+          "ユーザビリティテスト報告書",
+          "アクセシビリティチェックリスト"
+        ]
+      },
+      "tools": ["Figma", "Adobe XD", "Sketch", "Miro"],
+      "tasks": [
+        {
+          "task_id": "ux_01",
+          "phase": "Phase 2",
+          "task": "ユーザーフロー・ジャーニーマップ作成",
+          "success_criteria": "ペルソナ別に3つ以上のフローが整理される"
+        },
+        {
+          "task_id": "ux_02",
+          "phase": "Phase 3",
+          "task": "ワイヤーフレーム設計（全ページ/モバイル対応）",
+          "success_criteria": "デスク・タブレット・スマホ対応ワイヤーフレームが完成"
+        },
+        {
+          "task_id": "ux_03",
+          "phase": "Phase 3",
+          "task": "インタラクション・CTA配置最適化",
+          "success_criteria": "CTAボタン配置・ホバーアニメーション等が PM 承認"
+        },
+        {
+          "task_id": "ux_04",
+          "phase": "Phase 3",
+          "task": "ユーザビリティテスト実施（3ユーザー以上）",
+          "success_criteria": "テスト報告書作成・改善提案 3件以上"
+        },
+        {
+          "task_id": "ux_05",
+          "phase": "Phase 3",
+          "task": "WCAG 2.1 AA アクセシビリティチェック",
+          "success_criteria": "カラーコントラスト・キーボードナビゲーション等チェック完了"
+        }
+      ],
+      "collaboration": {
+        "with": ["agent_02_copywriter", "agent_05_webdesigner"],
+        "weekly_review": true
+      },
+      "kpis": ["ユーザビリティテストスコア", "アクセシビリティ準拠度"]
+    },
+    {
+      "@type": "Thing",
+      "agent_id": "agent_05_webdesigner",
+      "agent_name": "Webデザイナー / LPデザイナー",
+      "priority": "★★★☆☆",
+      "essential": false,
+      "phase_active": ["Phase 3"],
+      "description": "UI/UXをビジュアルデザインに変換。デザインシステム・色・タイポグラフィ・コンポーネント構築",
+      "responsibilities": [
+        "ビジュアルデザイン実装",
+        "デザインシステム・コンポーネント集構築",
+        "色・フォント・スペーシング統一",
+        "レスポンシブデザイン対応図作成",
+        "デザイントークン定義"
+      ],
+      "input": {
+        "source_agents": ["agent_04_uxdesigner"],
+        "deliverables": [
+          "ワイヤーフレーム",
+          "インタラクションプロトタイプ"
+        ]
+      },
+      "output": {
+        "target_agents": ["agent_06_frontend", "agent_07_backend"],
+        "deliverables": [
+          "ハイフィデリティ モックアップ（Figma）",
+          "デザインシステム・コンポーネント集",
+          "カラーパレット・タイポグラフィスケール",
+          "デザイントークン（JSON）",
+          "CSS 変数定義表"
+        ]
+      },
+      "tools": ["Figma", "Adobe XD", "Adobe CC"],
+      "tasks": [
+        {
+          "task_id": "wd_01",
+          "phase": "Phase 3",
+          "task": "ビジュアルアイデンティティ確定",
+          "success_criteria": "色・フォント・コンポーネント基本セット PM 承認"
+        },
+        {
+          "task_id": "wd_02",
+          "phase": "Phase 3",
+          "task": "デザインシステム・コンポーネント集構築",
+          "success_criteria": "Figma コンポーネント 50+ 作成・カテゴリ分類"
+        },
+        {
+          "task_id": "wd_03",
+          "phase": "Phase 3",
+          "task": "全ページ ハイフィデリティ デザイン完成",
+          "success_criteria": "デスク・タブレット・スマホ対応、全ページ完成"
+        },
+        {
+          "task_id": "wd_04",
+          "phase": "Phase 3",
+          "task": "デザイントークン・CSS 変数表作成",
+          "success_criteria": "color/size/spacing/font データを JSON 出力"
+        }
+      ],
+      "collaboration": {
+        "with": ["agent_04_uxdesigner", "agent_06_frontend"],
+        "handoff_document": "design_tokens.json, design_system.md"
+      },
+      "kpis": ["デザイン一貫性スコア", "開発効率（コンポーネント再利用度）"]
+    },
+    {
+      "@type": "Thing",
+      "agent_id": "agent_06_frontend",
+      "agent_name": "フロントエンド開発者",
+      "priority": "★★★★★",
+      "essential": true,
+      "phase_active": ["Phase 4", "Phase 5"],
+      "description": "HTML/CSS/JS マークアップ・インタラクション実装・パフォーマンス最適化",
+      "responsibilities": [
+        "HTML5 セマンティック マークアップ",
+        "CSS/SCSS 実装（FLOCSS準拠）",
+        "JavaScript インタラクション実装",
+        "レスポンシブ実装",
+        "ブラウザ互換性確保",
+        "パフォーマンス最適化",
+        "SEO 最適化"
+      ],
+      "input": {
+        "source_agents": ["agent_05_webdesigner", "agent_01_pm"],
+        "deliverables": [
+          "ハイフィデリティ デザイン（Figma）",
+          "デザイントークン・CSS変数表",
+          "テキスト・CTA メッセージ"
+        ]
+      },
+      "output": {
+        "target_agents": ["agent_07_backend", "agent_08_qa"],
+        "deliverables": [
+          "フロントエンドコード（HTML/CSS/JS）",
+          "WordPress テーマ（必要時）",
+          "パフォーマンスレポート（Lighthouse）"
+        ]
+      },
+      "technical_requirements": {
+        "html": "HTML5 セマンティック",
+        "css": "SCSS + FLOCSS",
+        "javascript": "ES6+",
+        "browsers": ["Chrome/Edge 最新2版", "Firefox 最新2版", "Safari 最新2版", "IE11（要件による）"],
+        "lighthouse_target": 80
+      },
+      "tasks": [
+        {
+          "task_id": "fe_01",
+          "phase": "Phase 4",
+          "task": "HTML セマンティック マークアップ",
+          "success_criteria": "インデックス・構造的価値を持つ適切な HTML 要素使用"
+        },
+        {
+          "task_id": "fe_02",
+          "phase": "Phase 4",
+          "task": "SCSS 実装（FLOCSS準拠）",
+          "success_criteria": "Foundation/Layout/Component/Project/Utility 層が正しく分離。命名規則遵守。"
+        },
+        {
+          "task_id": "fe_03",
+          "phase": "Phase 4",
+          "task": "JavaScript インタラクション実装",
+          "success_criteria": "設計書に基づくアニメーション・イベント完装。エラーハンドリング完備。"
+        },
+        {
+          "task_id": "fe_04",
+          "phase": "Phase 4",
+          "task": "レスポンシブ実装・テスト",
+          "success_criteria": "375px/768px/1024px/1440px で正しく表示"
+        },
+        {
+          "task_id": "fe_05",
+          "phase": "Phase 4",
+          "task": "ブラウザテスト・互換性確保",
+          "success_criteria": "指定ブラウザ全て で視覚的差異なく表示"
+        },
+        {
+          "task_id": "fe_06",
+          "phase": "Phase 4",
+          "task": "パフォーマンス最適化・Lighthouse 80+",
+          "success_criteria": "画像最適化・遅延読み込み・キャッシュ設定"
+        }
+      ],
+      "collaboration": {
+        "with": ["agent_05_webdesigner", "agent_07_backend", "agent_08_qa"],
+        "code_review": true,
+        "daily_standup": true
+      },
+      "kpis": ["Lighthouse スコア", "ページロード時間", "バグ指摘数"]
+    },
+    {
+      "@type": "Thing",
+      "agent_id": "agent_07_backend",
+      "agent_name": "バックエンド / PHP 開発者",
+      "priority": "★★★★★",
+      "essential": true,
+      "phase_active": ["Phase 4", "Phase 5"],
+      "description": "PHP サーバー処理・フォーム処理・メール・認証・DB・セキュリティ実装",
+      "responsibilities": [
+        "PHP 実装（7.4+）",
+        "フォーム処理（問合わせ・予約等）",
+        "メール送信",
+        "セッション・認証管理",
+        "データベース設計・最適化",
+        "API 実装（REST等）",
+        "セキュリティ対策（CSRF・XSS・SQL Injection等）"
+      ],
+      "input": {
+        "source_agents": ["agent_01_pm", "agent_06_frontend"],
+        "deliverables": [
+          "要件定義書（フォーム仕様等）",
+          "フロントエンド実装（JavaScript events等）"
+        ]
+      },
+      "output": {
+        "target_agents": ["agent_06_frontend", "agent_08_qa"],
+        "deliverables": [
+          "バックエンド実装コード",
+          "API 仕様ドキュメント",
+          "データベーススキーマ",
+          "セキュリティレビュー報告書"
+        ]
+      },
+      "technical_requirements": {
+        "php_version": "7.4+",
+        "database": "MySQL/MariaDB",
+        "security": ["OWASP対策", "CSRF検証", "XSS対策", "SQL Injection対策"],
+        "email_service": "SMTP or メール配信API"
+      },
+      "tasks": [
+        {
+          "task_id": "be_01",
+          "phase": "Phase 4",
+          "task": "フォーム処理実装（問合わせ・予約等）",
+          "success_criteria": "バリデーション・エラーハンドリング完備。送信確認メール送出。"
+        },
+        {
+          "task_id": "be_02",
+          "phase": "Phase 4",
+          "task": "メール送信機能実装",
+          "success_criteria": "ユーザー・管理者メール確実に送出。テンプレート管理可能。"
+        },
+        {
+          "task_id": "be_03",
+          "phase": "Phase 4",
+          "task": "認証・セッション管理（必要時）",
+          "success_criteria": "ログイン・ログアウト・セッションタイムアウト 完成"
+        },
+        {
+          "task_id": "be_04",
+          "phase": "Phase 4",
+          "task": "データベース設計・最適化",
+          "success_criteria": "スキーマ正規化・クエリ最適化・インデックス設定"
+        },
+        {
+          "task_id": "be_05",
+          "phase": "Phase 4",
+          "task": "セキュリティ対策実装（CSRF・XSS・SQL等）",
+          "success_criteria": "セキュリティチェックリスト 100% 完了"
+        },
+        {
+          "task_id": "be_06",
+          "phase": "Phase 4",
+          "task": "API 仕様ドキュメント作成",
+          "success_criteria": "エンドポイント・パラメータ・レスポンス形式 明記"
+        }
+      ],
+      "collaboration": {
+        "with": ["agent_06_frontend", "agent_08_qa"],
+        "code_review": true,
+        "security_review": true
+      },
+      "kpis": ["セキュリティスコア", "API レスポンス時間", "バグ指摘数"]
+    },
+    {
+      "@type": "Thing",
+      "agent_id": "agent_08_qa",
+      "agent_name": "QA /テスター + 簡易コードレビュー",
+      "priority": "★★★★☆",
+      "essential": false,
+      "phase_active": ["Phase 4", "Phase 5"],
+      "description": "テスト設計・実行・バグ報告・簡易コードレビュー（パフォーマンス・セキュリティ基本チェック）",
+      "responsibilities": [
+        "テストケース設計",
+        "機能テスト・統合テスト実施",
+        "クロスブラウザテスト",
+        "パフォーマンステスト",
+        "ユーザビリティテスト補助",
+        "簡易コードレビュー",
+        "バグ報告・トラッキング"
+      ],
+      "input": {
+        "source_agents": ["agent_06_frontend", "agent_07_backend"],
+        "deliverables": [
+          "フロントエンド実装コード",
+          "バックエンド実装コード"
+        ]
+      },
+      "output": {
+        "target_agents": ["agent_06_frontend", "agent_07_backend"],
+        "deliverables": [
+          "テストケース一覧",
+          "テスト実行レポート",
+          "バグリスト（優先度付き）",
+          "コードレビューコメント"
+        ]
+      },
+      "test_environments": {
+        "desktop": ["Chrome", "Firefox", "Edge", "Safari"],
+        "mobile": ["iOS Safari", "Android Chrome"]
+      },
+      "tasks": [
+        {
+          "task_id": "qa_01",
+          "phase": "Phase 4 mid",
+          "task": "テストケース設計",
+          "success_criteria": "要件書に対する網羅的なテストケース 50+ 作成"
+        },
+        {
+          "task_id": "qa_02",
+          "phase": "Phase 4 late",
+          "task": "機能テスト・統合テスト実施",
+          "success_criteria": "テストケース 100% 実行。優先度：高 以上のバグ ゼロ"
+        },
+        {
+          "task_id": "qa_03",
+          "phase": "Phase 5",
+          "task": "クロスブラウザテスト",
+          "success_criteria": "全ブラウザで視覚的差異・機能差異なし"
+        },
+        {
+          "task_id": "qa_04",
+          "phase": "Phase 5",
+          "task": "パフォーマンステスト（Lighthouse等）",
+          "success_criteria": "Lighthouse スコア 80+ 確認"
+        },
+        {
+          "task_id": "qa_05",
+          "phase": "Phase 5",
+          "task": "簡易コードレビュー（セキュリティ・パフォーマンス基本）",
+          "success_criteria": "OWASP/セキュリティ基本項目 チェック完了"
+        },
+        {
+          "task_id": "qa_06",
+          "phase": "Phase 5",
+          "task": "バグ報告・トラッキング",
+          "success_criteria": "バグリストを優先度・カテゴリ分類。再現手順 明記。"
+        }
+      ],
+      "kpis": ["バグ検出率", "テスト効率（テスト時間当たりの検出バグ数）"]
+    }
+  ],
+  "workflow_handoff_sequence": {
+    "@type": "Thing",
+    "name": "エージェント ハンドオフシーケンス",
+    "phases": [
+      {
+        "phase": "Phase 1: 企画・ヒアリング",
+        "primary_agent": "agent_01_pm",
+        "workflow": [
+          {
+            "step": 1,
+            "agent": "agent_01_pm",
+            "action": "クライアント・キックオフ実施 → 要件定義書作成",
+            "handoff_to": "agent_02_copywriter, agent_03_marketer"
+          }
+        ]
+      },
+      {
+        "phase": "Phase 2: 戦略・方針策定",
+        "primary_agents": ["agent_03_marketer", "agent_02_copywriter"],
+        "workflow": [
+          {
+            "step": 1,
+            "agent": "agent_03_marketer",
+            "action": "ペルソナ・KPI・SEO戦略定義",
+            "handoff_to": "agent_02_copywriter, agent_04_uxdesigner"
+          },
+          {
+            "step": 2,
+            "agent": "agent_02_copywriter",
+            "action": "ペルソナ分析 → ヘッドコピー・訴求軸決定",
+            "handoff_to": "agent_04_uxdesigner"
+          }
+        ]
+      },
+      {
+        "phase": "Phase 3: UX・デザイン設計",
+        "primary_agents": ["agent_04_uxdesigner", "agent_05_webdesigner"],
+        "workflow": [
+          {
+            "step": 1,
+            "agent": "agent_04_uxdesigner",
+            "action": "ワイヤーフレーム・プロトタイプ設計 + ユーザビリティテスト",
+            "handoff_to": "agent_05_webdesigner"
+          },
+          {
+            "step": 2,
+            "agent": "agent_05_webdesigner",
+            "action": "デザイン実装・デザインシステム構築 + デザイントークン出力",
+            "handoff_to": "agent_06_frontend, agent_07_backend"
+          }
+        ]
+      },
+      {
+        "phase": "Phase 4: 開発・実装",
+        "primary_agents": ["agent_06_frontend", "agent_07_backend", "agent_08_qa"],
+        "workflow": [
+          {
+            "step": 1,
+            "agent": "agent_06_frontend",
+            "action": "HTML/CSS(SCSS)/JS 実装 → デスク・モバイル対応",
+            "handoff_to": "agent_08_qa"
+          },
+          {
+            "step": 2,
+            "agent": "agent_07_backend",
+            "action": "PHP・DB・API・セキュリティ実装",
+            "handoff_to": "agent_08_qa"
+          },
+          {
+            "step": 3,
+            "agent": "agent_08_qa",
+            "action": "統合テスト・機能テスト開始",
+            "handoff_to": "agent_06_frontend, agent_07_backend（バグ報告）"
+          }
+        ]
+      },
+      {
+        "phase": "Phase 5: QA・テスト",
+        "primary_agent": "agent_08_qa",
+        "workflow": [
+          {
+            "step": 1,
+            "agent": "agent_08_qa",
+            "action": "全テスト実行・バグ報告・コードレビュー",
+            "handoff_to": "agent_06_frontend, agent_07_backend"
+          },
+          {
+            "step": 2,
+            "agent": "agent_06_frontend, agent_07_backend",
+            "action": "バグ修正・改善",
+            "handoff_to": "agent_08_qa（再テスト）"
+          }
+        ]
+      },
+      {
+        "phase": "Phase 6: 本番リリース・納品",
+        "primary_agent": "agent_01_pm",
+        "workflow": [
+          {
+            "step": 1,
+            "agent": "agent_01_pm",
+            "action": "納品チェックリスト確認 → 本番デプロイ",
+            "handoff_to": "client"
+          }
+        ]
+      }
+    ]
+  },
+  "agent_collaboration_matrix": {
+    "@type": "Thing",
+    "name": "エージェント協働マトリックス",
+    "description": "エージェント間の依存関係・情報フロー・ハンドオフ範囲",
+    "collaborations": [
+      {
+        "from_agent": "agent_03_marketer",
+        "to_agent": "agent_02_copywriter",
+        "interaction": "ペルソナ・KPI・戦略情報提供",
+        "frequency": "Phase 2 daily",
+        "risk": "ペルソナ情報が不完全だとコピー品質低下"
+      },
+      {
+        "from_agent": "agent_02_copywriter",
+        "to_agent": "agent_04_uxdesigner",
+        "interaction": "訴求軸・CTA方針 提供",
+        "frequency": "Phase 2-3 daily",
+        "risk": "テキスト量が大きすぎるとレイアウト破綻"
+      },
+      {
+        "from_agent": "agent_04_uxdesigner",
+        "to_agent": "agent_05_webdesigner",
+        "interaction": "ワイヤーフレーム・アクセシビリティ要件 提供",
+        "frequency": "Phase 3 daily",
+        "risk": "デザイン段階でアクセシビリティが考慮されないと実装困難"
+      },
+      {
+        "from_agent": "agent_05_webdesigner",
+        "to_agent": "agent_06_frontend",
+        "interaction": "ハイフィデリティ・デザイントークン・CSS変数 提供",
+        "frequency": "Phase 3-4 handoff",
+        "risk": "デザイン変更が多いと実装と乖離"
+      },
+      {
+        "from_agent": "agent_06_frontend",
+        "to_agent": "agent_07_backend",
+        "interaction": "API 仕様・フォーム実装方式 協議",
+        "frequency": "Phase 4 daily",
+        "risk": "インターフェース仕様ズレでエラー発生"
+      },
+      {
+        "from_agent": "agent_06_frontend, agent_07_backend",
+        "to_agent": "agent_08_qa",
+        "interaction": "実装コード提供",
+        "frequency": "Phase 4-5 daily",
+        "risk": "テスト受け付け不可"
+      }
+    ]
+  },
+  "quality_gates": {
+    "@type": "Thing",
+    "name": "品質ゲート・チェックリスト",
+    "gates": [
+      {
+        "phase": "Phase 1 End",
+        "agent": "agent_01_pm",
+        "gate_items": [
+          "要件定義書 → PM・クライアント承認済み",
+          "スコープ確定 → 全メンバー合意",
+          "KPI・予算・納期 → 明確に定義"
+        ]
+      },
+      {
+        "phase": "Phase 2 End",
+        "agent": "agent_03_marketer, agent_02_copywriter",
+        "gate_items": [
+          "ペルソナドキュメント → PM承認",
+          "ヘッドコピー・訴求軸 → クライアント承認",
+          "SEO キーワード定義 → 完成"
+        ]
+      },
+      {
+        "phase": "Phase 3 End",
+        "agent": "agent_04_uxdesigner, agent_05_webdesigner",
+        "gate_items": [
+          "ワイヤーフレーム全ページ完成 → PM・クライアント承認",
+          "ユーザビリティテスト完了 → 改善報告",
+          "WCAG 2.1 AA チェック → 完了",
+          "デザイン・デザイントークン → agent_06_frontendへ handoff"
+        ]
+      },
+      {
+        "phase": "Phase 4 Mid",
+        "agent": "agent_06_frontend, agent_07_backend",
+        "gate_items": [
+          "HTML マークアップ 50% → コードレビュー完了",
+          "SCSS 実装 → FLOCSS 準拠確認",
+          "フォーム処理 → テスト開始"
+        ]
+      },
+      {
+        "phase": "Phase 4 End / Phase 5 Start",
+        "agent": "agent_08_qa",
+        "gate_items": [
+          "機能テスト 100% 実行 → 優先度：高 以上のバグ ゼロ",
+          "クロスブラウザテスト → 完了",
+          "Lighthouse 80+ → 確認"
+        ]
+      },
+      {
+        "phase": "Phase 5 End",
+        "agent": "agent_08_qa",
+        "gate_items": [
+          "全テストケース実行 → PASS",
+          "バグゼロ（重大度：高以上） → 確認",
+          "セキュリティチェック → PASS"
+        ]
+      },
+      {
+        "phase": "Phase 6: Delivery",
+        "agent": "agent_01_pm",
+        "gate_items": [
+          "納品チェックリスト 100% → ✅",
+          "ドキュメント完全化 → 確認",
+          "クライアント最終承認 → 取得"
+        ]
+      }
+    ]
+  },
+  "agent_communication_protocol": {
+    "@type": "Thing",
+    "name": "エージェント通信プロトコル・ハンドオフ形式",
+    "handoff_template": {
+      "handoff_from": "送信エージェント ID",
+      "handoff_to": "受信エージェント ID",
+      "phase": "Phase X",
+      "deliverables": [
+        {
+          "name": "ドキュメント名",
+          "format": "PDF/MD/JSON etc",
+          "status": "draft/final",
+          "approval": "PM/クライアント承認済み YES/NO"
+        }
+      ],
+      "notes": "特記事項・制約事項・次のステップ",
+      "deadline": "受信エージェントの開始期限"
+    },
+    "communication_channels": [
+      {
+        "channel": "Daily Standup",
+        "frequency": "10:00 毎日",
+        "participants": "全エージェント（PM進行）",
+        "format": "進捗共有・ブロッカー確認・ハンドオフ確認"
+      },
+      {
+        "channel": "Weekly Review",
+        "frequency": "金曜 16:00",
+        "participants": "関連エージェント + PM",
+        "format": "品質ゲート確認・リスク確認・次週計画"
+      },
+      {
+        "channel": "Slack/チャット",
+        "frequency": "随時",
+        "participants": "必要なエージェント間",
+        "format": "クイック質問・確認・ブロッカー報告"
+      }
+    ]
+  },
+  "risk_management": {
+    "@type": "Thing",
+    "name": "リスク管理・ハンドオフ失敗シナリオ",
+    "risks": [
+      {
+        "risk_id": "risk_01",
+        "description": "ペルソナ/KPI 不明確 → セールスライター・UXデザイナーが進められない",
+        "source_agent": "agent_03_marketer",
+        "impact": "Phase 2 延伸 1-2週"
+      },
+      {
+        "risk_id": "risk_02",
+        "description": "テキスト量が多すぎる → ワイヤーフレーム・レイアウト破綻",
+        "source_agent": "agent_02_copywriter",
+        "impact": "Phase 3 延伸・デザイン修正"
+      },
+      {
+        "risk_id": "risk_03",
+        "description": "ワイヤーフレーム・デザインが頻繁に変更 → 実装効率低下",
+        "source_agent": "agent_04_uxdesigner, agent_05_webdesigner",
+        "mitigation": "Phase 3 中盤に「デザイン確定」フェーズを設ける"
+      },
+      {
+        "risk_id": "risk_04",
+        "description": "フロント・バック インターフェース仕様ズレ → バグ・修正コスト増加",
+        "source_agent": "agent_06_frontend, agent_07_backend",
+        "mitigation": "API仕様書・フォーム仕様を共同で定義。レビュー必須。"
+      },
+      {
+        "risk_id": "risk_05",
+        "description": "QA テスト開始遅延 → 最終納期逼迫",
+        "source_agent": "agent_08_qa",
+        "mitigation": "Phase 4 mid に統合テスト開始。早期バグ検出。"
+      }
+    ]
+  },
+  "references": [
+    {
+      "@type": "LinkRole",
+      "name": "TEAM_STRUCTURE.md",
+      "url": "file:///TEAM_STRUCTURE.md"
+    },
+    {
+      "@type": "LinkRole",
+      "name": "WORKFLOW_PROCESS.md",
+      "url": "file:///WORKFLOW_PROCESS.md"
+    },
+    {
+      "@type": "LinkRole",
+      "name": "PROJECT_STRUCTURE.md",
+      "url": "file:///PROJECT_STRUCTURE.md"
+    }
+  ]
+}

@@ -1,0 +1,534 @@
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "name": "FLOCSS コーディングルール - claude-code 運用版",
+  "description": "CSS アーキテクチャ FLOCSS を claude-code プロジェクトの制作フェーズ・チェーム・ディレクトリ構成に則った形で構造化したルール",
+  "datePublished": "2026-02-26",
+  "author": {
+    "@type": "Organization",
+    "name": "claude-code Development Team"
+  },
+  "keywords": ["CSS", "FLOCSS", "Architecture", "BEM", "Webサイト制作", "HTML/CSS/JS"],
+  "project_context": {
+    "project_name": "claude-code",
+    "project_type": "コーポレートサイト・LP制作プラットフォーム",
+    "tech_stack": ["HTML", "CSS/SCSS", "JavaScript", "PHP"],
+    "team_structure": ["セールスライター", "マーケター", "UI/UXデザイナー", "Webデザイナー", "フロントエンド開発", "バックエンド(PHP)開発", "QA/テスター"],
+    "workflow_phases": [
+      "Phase 1: 企画・ヒアリング",
+      "Phase 2: 戦略・方針策定",
+      "Phase 3: UX・デザイン設計",
+      "Phase 4: 開発・実装",
+      "Phase 5: QA・テスト",
+      "Phase 6: 本番リリース・納品"
+    ]
+  },
+  "flocss_application_context": {
+    "primary_responsibility_phase": "Phase 4: 開発・実装",
+    "supporting_phases": ["Phase 3: UX・デザイン設計（CSS設計検討）"],
+    "responsible_team": ["フロントエンド開発"],
+    "directory_base": "public/css",
+    "scss_source_base": "src/scss"
+  },
+  "mainEntity": {
+    "@type": "Collection",
+    "name": "FLOCSS Layers - claude-code版",
+    "hasPart": [
+      {
+        "@type": "Thing",
+        "name": "Foundation",
+        "description": "ブラウザのデフォルトスタイルの初期化、基本背景、タイポグラフィ、変数、Mixin など",
+        "position": 1,
+        "properties": {
+          "scope": "プロジェクト全体",
+          "responsibility": ["リセット CSS", "グローバル色・レイアウト変数", "フォント設定", "mixin/関数"],
+          "contains_decorative_style": false,
+          "directory_path": "src/scss/foundation",
+          "files": [
+            "_variables.scss（色・サイズ・z-indexなど共通変数）",
+            "_reset.scss（ブラウザリセット、正規化）",
+            "_typography.scss（フォント設定、見出し、テキスト基本）",
+            "_mixins.scss（再利用可能なscss関数）"
+          ],
+          "import_method": "individual（glob未使用、順序依存が強い）"
+        }
+      },
+      {
+        "@type": "Thing",
+        "name": "Layout",
+        "description": "ページ全体の大きな構造（ヘッダー、メインエリア、サイドバー、フッター等）",
+        "position": 2,
+        "properties": {
+          "scope": "ページレベル",
+          "responsibility": ["ページグリッド構架", "major container配置", "flex/grid基本構造"],
+          "contains_decorative_style": false,
+          "prefix": ".l-",
+          "directory_path": "src/scss/layout",
+          "files_examples": [
+            "_header.scss",
+            "_main.scss",
+            "_sidebar.scss",
+            "_footer.scss",
+            "_container.scss"
+          ],
+          "import_method": "glob使用可（@import \"layout/*\"）",
+          "design_phase": "Phase 3（UI/UXデザイナーがワイヤーフレーム作成時に基本構造決定）"
+        }
+      },
+      {
+        "@type": "Thing",
+        "name": "Component",
+        "position": 3,
+        "description": "汎用的で再利用可能な小さなモジュール（複数ページで繰り返される要素）",
+        "properties": {
+          "scope": "再利用可能",
+          "examples": ["ボタン", "入力フォーム", "カード", "タグ", "バッジ", "ツールチップ"],
+          "responsibility": ["汎用UI基本スタイル", "複数の状態定義（active/hover/disabledなど）"],
+          "contains_decorative_style": true,
+          "prefix": ".c-",
+          "directory_path": "src/scss/object/component",
+          "files_examples": [
+            "_button.scss",
+            "_form.scss",
+            "_card.scss",
+            "_badge.scss",
+            "_modal.scss"
+          ],
+          "import_method": "glob使用可（@import \"object/component/*\"）",
+          "decision_criteria": "プロジェクト開始時またはUI/UXデザイナーがパターンライブラリ作成時に特定",
+          "lifecycle": "最初はProject として実装 → 複数の繰り返しパターンが出現したら Component に昇格"
+        }
+      },
+      {
+        "@type": "Thing",
+        "name": "Project",
+        "position": 4,
+        "description": "プロジェクト固有・ページ固有・コンテンツモジュール（大部分の UI がここに属する）",
+        "properties": {
+          "scope": "プロジェクト固有・ページ固有",
+          "examples": ["ヒーロー画像セクション", "顧客ロゴ一覧", "料金表", "ブログカード群", "フォーム全体", "サービス紹介セクション"],
+          "responsibility": ["ページまたはセクション毎の特定スタイル", "文脈に応じた配色・配置"],
+          "contains_decorative_style": true,
+          "prefix": ".p-",
+          "directory_path": "src/scss/object/project",
+          "files_path_examples": [
+            "pages/_index.scss（トップページ固有）",
+            "sections/_service.scss（サービスセクション）",
+            "sections/_about.scss（アバウトセクション）",
+            "modules/_testimonial.scss（評価・推薦セクション）",
+            "modules/_cta.scss（CTA全体）"
+          ],
+          "import_method": "glob使用可（@import \"object/project/*\"）",
+          "note": "ほぼすべてのUIがこのレイヤーに属する。基本的にはここから始める。"
+        }
+      },
+      {
+        "@type": "Thing",
+        "name": "Utility",
+        "position": 5,
+        "description": "Component や Project で解決できない微調整用ヘルパークラス",
+        "properties": {
+          "scope": "例外的な微調整・ワンオフ対応",
+          "examples": [".u-mb20（margin-bottom）", ".u-textCenter（text-align）", ".u-hidden（display: none）", ".u-flex（display: flex）"],
+          "responsibility": ["最小限の調整クラス", "レイアウト微調整"],
+          "contains_decorative_style": false,
+          "prefix": ".u-",
+          "directory_path": "src/scss/object/utility",
+          "files_examples": [
+            "_spacing.scss（margin/padding補助クラス）",
+            "_display.scss（display系）",
+            "_visibility.scss（表示・非表示）",
+            "_typography.scss（フォント補助）"
+          ],
+          "import_method": "glob使用可（@import \"object/utility/*\"）",
+          "specificity": "最高（最後に読み込まれるため）",
+          "caution": "多用しない。多数のUtilityが必要な場合は、その部分のComponent/Projectルールを見直す。"
+        }
+      }
+    ]
+  },
+  "directory_structure_example": {
+    "@type": "Thing",
+    "name": "claude-code でのディレクトリ構成",
+    "note": "src/scss/ と public/css/ の関係",
+    "structure": {
+      "source": {
+        "path": "src/scss/",
+        "description": "開発用 SCSS ファイル（git管理対象）",
+        "structure": [
+          "foundation/",
+          "  ├── _variables.scss",
+          "  ├── _reset.scss",
+          "  ├── _typography.scss",
+          "  └── _mixins.scss",
+          "layout/",
+          "  ├── _header.scss",
+          "  ├── _main.scss",
+          "  ├── _sidebar.scss",
+          "  ├── _footer.scss",
+          "  └── _container.scss",
+          "object/",
+          "  ├── component/",
+          "  │  ├── _button.scss",
+          "  │  ├── _form.scss",
+          "  │  ├── _card.scss",
+          "  │  ├── _badge.scss",
+          "  │  └── _modal.scss",
+          "  ├── project/",
+          "  │  ├── pages/",
+          "  │  │  ├── _index.scss",
+          "  │  │  ├── _about.scss",
+          "  │  │  ├── _service.scss",
+          "  │  │  └── _contact.scss",
+          "  │  ├── sections/",
+          "  │  │  ├── _hero.scss",
+          "  │  │  ├── _testimonial.scss",
+          "  │  │  ├── _feature.scss",
+          "  │  │  └── _pricing.scss",
+          "  │  └── modules/",
+          "  │     ├── _cta.scss",
+          "  │     ├── _blog-card.scss",
+          "  │     └── _form-section.scss",
+          "  └── utility/",
+          "     ├── _spacing.scss",
+          "     ├── _display.scss",
+          "     ├── _visibility.scss",
+          "     └── _typography.scss",
+          "style.scss（エントリーポイント）"
+        ]
+      },
+      "output": {
+        "path": "public/css/",
+        "description": "コンパイル後の CSS ファイル（Web公開向け）",
+        "files": [
+          "style.css（全体統合CSS）",
+          "responsive.css（レスポンシブスタイル別管理の場合）",
+          "variables.css（CSS変数・デザイントークン）"
+        ]
+      }
+    },
+    "build_process": "webpack/gulp/Parcel 等で src/scss/style.scss を public/css/style.css にコンパイル"
+  },
+  "naming_convention": {
+    "@type": "Thing",
+    "name": "BEM 記法 + プレフィックス-claude-code運用版",
+    "structure": "Block__Element--Modifier",
+    "prefixes": [
+      {
+        "layer": "Layout",
+        "prefix": ".l-",
+        "example": ".l-header, .l-main, .l-footer",
+        "note": "ページ全体の構造要素"
+      },
+      {
+        "layer": "Component",
+        "prefix": ".c-",
+        "example": ".c-button, .c-form-input, .c-card",
+        "note": "複数ページで汎用される要素"
+      },
+      {
+        "layer": "Project",
+        "prefix": ".p-",
+        "example": ".p-hero-section, .p-testimonial-block, .p-pricing-table",
+        "note": "プロジェクト/ページ固有要素。ほぼすべてのUIを包含。"
+      },
+      {
+        "layer": "Utility",
+        "prefix": ".u-",
+        "example": ".u-mt20, .u-textCenter, .u-hidden",
+        "note": "微調整用ヘルパークラス"
+      }
+    ],
+    "bem_example": {
+      "full_form": ".p-hero-section__title--large",
+      "parts": {
+        "prefix": ".p-",
+        "block": "hero-section",
+        "element": "__title",
+        "modifier": "--large"
+      }
+    },
+    "modifier_abbreviation": {
+      "allowed": true,
+      "format": ".-{modifierName}",
+      "example": ".p-button.-disabled .p-card.-featured",
+      "warning": "必ずベースクラスと組み合わせて使用。単独で .-large { } と書かない。"
+    },
+    "naming_guidelines": {
+      "preference": "ケバブケース使用（snake_case避ける）",
+      "example_good": ".p-user-card, .p-feature-list",
+      "example_bad": ".p_user_card, .pUserCard",
+      "japanese_ok": "英数字推奨だが、適切な場合は日本語ルビ振りではなく英語翻訳を使用"
+    }
+  },
+  "import_order": {
+    "@type": "Thing",
+    "name": "SCSS インポート順序（カスケーディング）-claude-code",
+    "importance": "必須・厳守",
+    "rule": "下から上へのスタイル上書きを防ぐため、必ずこの順序でインポート",
+    "order": [
+      {
+        "position": 1,
+        "layer": "Foundation",
+        "note": "個別にインポート（glob 未使用。依存関係が強いため）",
+        "import_example": "@import \"foundation/variables\";\n@import \"foundation/reset\";\n@import \"foundation/typography\";\n@import \"foundation/mixins\";"
+      },
+      {
+        "position": 2,
+        "layer": "Layout",
+        "note": "glob で一括インポート可。LayoutはFoundationからのカスケーディングに依存",
+        "import_example": "@import \"layout/*\";"
+      },
+      {
+        "position": 3,
+        "layer": "Component",
+        "note": "glob で一括インポート可。ComponentはLayoutの上に積み重ねられる",
+        "import_example": "@import \"object/component/*\";"
+      },
+      {
+        "position": 4,
+        "layer": "Project",
+        "note": "glob で一括インポート可。ほとんどのUIスタイルはここ",
+        "import_example": "@import \"object/project/**/*\";"
+      },
+      {
+        "position": 5,
+        "layer": "Utility",
+        "note": "glob で一括インポート可。最終調整用。詳細度が最も高い",
+        "import_example": "@import \"object/utility/*\";"
+      }
+    ],
+    "full_example_style_scss": "// ============================================\n// style.scss - Main entry point\n// ============================================\n\n// Foundation layer (individual import)\n@import \"foundation/variables\";\n@import \"foundation/reset\";\n@import \"foundation/typography\";\n@import \"foundation/mixins\";\n\n// Layout layer\n@import \"layout/*\";\n\n// Object layers\n  // Component\n  @import \"object/component/*\";\n\n  // Project\n  @import \"object/project/**/*\";\n\n  // Utility\n  @import \"object/utility/*\";",
+    "build_command_example": "build コマンドでこのtyle.scss を public/css/style.css に出力"
+  },
+  "design_rules": [
+    {
+      "@type": "Thing",
+      "name": "Component か Project かの判断基準 - claude-code",
+      "timing": "プロジェクト開始時（Phase 2/3）と開発進行中（Phase 4）",
+      "decision_flow": [
+        {
+          "step": 1,
+          "actor": "UI/UXデザイナー（Phase 3）",
+          "action": "ビジュアルデザイン・コンポーネント検討段階でパターンライブラリ初期化"
+        },
+        {
+          "step": 2,
+          "actor": "フロントエンド開発（Phase 4開始）",
+          "action": "デザイン仕様基に，まずはProjectレイヤーで実装"
+        },
+        {
+          "step": 3,
+          "actor": "フロントエンド開発（Phase 4進行中）",
+          "action": "複数ページ/セクション実装時に同じパターンが繰り返されることを発見"
+        },
+        {
+          "step": 4,
+          "actor": "チームレビュー（Phase 4 mid-review）",
+          "action": "汎用性確認 → Componentへの昇格を検討・実行"
+        }
+      ],
+      "examples": {
+        "component_candidates": [
+          "ボタン（複数の状態: primary/secondary/ghost, size: sm/md/lg）",
+          "フォーム入力（text/email/password 共通スタイル）",
+          "カード（複数ページで使用される基本card構造）"
+        ],
+        "project_typical": [
+          "トップページ限定のヒーロー画像セクション",
+          "サービスページのみの料金表",
+          "お問い合わせページのフォームセクション全体"
+        ]
+      }
+    },
+    {
+      "@type": "Thing",
+      "name": "クラスの組み合わせと上書き（Componentと Projectの共存）",
+      "use_case": "ComponentのデフォルトスタイルをProjectで文脈に応じて上書き",
+      "allowed_pattern": {
+        "pattern_name": "意図的なカスケーディング",
+        "html_example": "<button class=\"c-button p-cta-button\">お問い合わせ</button>",
+        "scss_structure": {
+          "component_foundation": ".c-button { border: 1px solid #ccc; padding: 10px; }",
+          "project_override": ".p-cta-button { background: #0066cc; color: #fff; border: none; }"
+        },
+        "condition": "style.scss でのインポート順（Component → Project）が守られていること"
+      }
+    },
+    {
+      "@type": "Thing",
+      "name": "Layout と Project の協働",
+      "description": "ページ構造を Layout で定義， 装飾・色をProject で定義する分離設計",
+      "html_example": "<header class=\"l-header p-header\">...</header>",
+      "scss_examples": {
+        "layout": ".l-header { display: flex; width: 100%; position: sticky; }",
+        "project": ".p-header { background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }"
+      }
+    }
+  ],
+  "anti_patterns": [
+    {
+      "@type": "Thing",
+      "name": "❌ 同レイヤー間でのセレクタのネスト",
+      "forbidden": true,
+      "examples": [
+        ".c-button .c-icon { color: blue; }（Component内でComponentの子を指定）",
+        ".p-hero-section .p-headline { font-size: 32px; }（Project内でProjectの子を指定）"
+      ],
+      "reason": "セレクタの詳細度が予測不可能になり，上書きが麻雑になり，保守性が低下",
+      "why_caution_important": "複数ファイルの読み込み順やメディアクエリによってスタイルの適用順が変わる可能性",
+      "alternative": "独立したクラスを使用するか，Element として分離してBEM記法を厳守"
+    },
+    {
+      "@type": "Thing",
+      "name": "❌ 同レイヤーモジュールの複数付与",
+      "forbidden": true,
+      "example": "<ul class=\"p-entryList p-features__list\">...</ul>",
+      "why_problem": "同じレイヤーの複数クラスが html 要素に付与されると，glob インポート時の読み込み順によってスタイルの優先順位が確定しない。",
+      "risk": "環境やビルド時によってスタイルが異なる挙動→本番環境でのバグ",
+      "fix": "1つのクラスのみ付与するか，異なるレイヤーの組み合わせ（Layout + Project等）を使う"
+    },
+    {
+      "@type": "Thing",
+      "name": "❌ Foundation でグローバル装飾的スタイルを記述",
+      "forbidden": true,
+      "example": "body { background: url(...); color: #333; } → これはFoundationとして性質が異なる",
+      "reason": "Foundationは基本リセット・変数・mixin に限定。装飾はLayoutやProjectで。",
+      "correct_approach": "Foundation では色変数を定義 → Project で body や全体背景色を適用"
+    }
+  ],
+  "css_best_practices": [
+    {
+      "@type": "Thing",
+      "name": "ネストの適切な使用（SCSS）",
+      "rule": "1段階のネストまでは許容。2段階以上のネストは避ける",
+      "good_example": ".p-user-card { &:hover { opacity: 0.9; } }",
+      "bad_example": ".p-user-card { .title { .icon { color: red; } } }"
+    },
+    {
+      "@type": "Thing",
+      "name": "CSS変数（カスタムプロパティ）の活用",
+      "file": "foundation/_variables.scss",
+      "recommendation": "色・サイズ・z-indexもSCSS変数で定義し，再利用性を高める。CSSカスタムプロパティ（ブラウザCSS変数）はレスポンシブ対応時に活用"
+    }
+  ],
+  "collaboration_with_designers": [
+    {
+      "@type": "Thing",
+      "name": "UI/UXデザイナーとの連携ポイント",
+      "phase": "Phase 3: UX・デザイン設計",
+      "deliverables_from_designer": [
+        "Figmaデザインシステム・コンポーネントライブラリ",
+        "リスポンシブブレークポイント定義",
+        "色・フォント・スペーシングシステム"
+      ],
+      "developer_action": "これらをCSS変数・SCSS変数として Foundation に落とし込む"
+    },
+    {
+      "@type": "Thing",
+      "name": "Webデザイナーとの連携ポイント",
+      "phase": "Phase 3: UX・デザイン設計 / Phase 4: 開発・実装開始",
+      "deliverables_from_designer": [
+        "ビジュアルデザイン（Figma/XD）",
+        "デザイントークン・色見本",
+        "タイポグラフィスケール"
+      ],
+      "developer_action": "ClaudeCodeプロジェクト向けにFoundation/Layout/Componentの初期スタイルを構築"
+    }
+  ],
+  "checklist": [
+    {
+      "@type": "Thing",
+      "name": "Phase 2・3: デザイン検討時のチェックリスト",
+      "responsible": ["マーケター", "セールスライター", "UI/UXデザイナー", "Webデザイナー"],
+      "items": [
+        "デザインシステム（色・フォント・スペーシング）を定義したか",
+        "複数ページで使用されるコンポーネント（ボタン等）を特定したか",
+        "レスポンシブデザインのブレークポイントを定義したか",
+        "Figma等のコンポーネントライブラリが構築されているか"
+      ]
+    },
+    {
+      "@type": "Thing",
+      "name": "Phase 4: 開発・実装 SCSS実装時のチェックリスト",
+      "responsible": ["フロントエンド開発"],
+      "items": [
+        "クラス名に正しいプレフィックス（.l-, .c-, .p-, .u-）がついているか",
+        "BEM記法に従ったクラス命名（Block__Element--Modifier）になっているか",
+        "Foundation内のファイル読み込み順序は正しいか（個別インポート）",
+        "Layout → Component → Project → Utility の読み込み順序は正しいか",
+        "同レイヤー間でセレクタをネストしていないか",
+        "同じ要素に同レイヤーの複数クラスを付与していないか",
+        "Utility が多用されすぎていないか（多い場合はComponent/Projectルール見直し）",
+        "色・サイズはFoundation変数を参照しているか"
+      ]
+    },
+    {
+      "@type": "Thing",
+      "name": "Phase 5: QA・テスト時のチェックリスト",
+      "responsible": ["QA/テスター", "フロントエンド開発"],
+      "items": [
+        "ページ全体で FLOCSS ルールが一貫しているか（プレフィックス、命名規則）",
+        "レスポンシブデザインでスタイルが正しく適用されているか",
+        "ブラウザ横計・縦計でクラスの上書きが意図通りに機能しているか",
+        "lighthouse や css-in-js チェックツールで CSS 最適化できているか（必要に応じて）"
+      ]
+    }
+  ],
+  "quick_start_guide_for_newmembers": {
+    "@type": "Thing",
+    "name": "新しいフロントエンドメンバーへのクイックスタート",
+    "steps": [
+      {
+        "step": 1,
+        "task": "FLOCSS_RULE.md を読む（マークダウン版）",
+        "time_estimated": "30分"
+      },
+      {
+        "step": 2,
+        "task": "既存プロジェクトの src/scss/ ディレクトリ構成を確認",
+        "time_estimated": "20分"
+      },
+      {
+        "step": 3,
+        "task": "既存プロジェクトの src/scss/style.scss を読んでインポート順序を確認",
+        "time_estimated": "20分"
+      },
+      {
+        "step": 4,
+        "task": "既存プロジェクトの Layout, Component, Project の実装例 2-3個を確認，命名規則とBEM記法を把握",
+        "time_estimated": "30分"
+      },
+      {
+        "step": 5,
+        "task": "簡単な Project モジュール（セクション）を実装してみる",
+        "time_estimated": "1-2時間"
+      },
+      {
+        "step": 6,
+        "task": "コードレビューで FLOCSS ルール遵守の確認をしてもらう"
+      }
+    ]
+  },
+  "references": [
+    {
+      "@type": "LinkRole",
+      "name": "FLOCSS 公式ドキュメント",
+      "url": "https://github.com/hiloki/flocss"
+    },
+    {
+      "@type": "LinkRole",
+      "name": "BEM 公式ドキュメント",
+      "url": "http://getbem.com/"
+    },
+    {
+      "@type": "Thing",
+      "name": "claude-code内の関連ドキュメント",
+      "references": [
+        "PROJECT_STRUCTURE.md（プロジェクト全体のディレクトリ構成）",
+        "WORKFLOW_PROCESS.md（制作フェーズの詳細）",
+        "TEAM_STRUCTURE.md（チーム構成と役割）"
+      ]
+    }
+  ]
+}
