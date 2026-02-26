@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="640" viewBox="0 0 1440 640">
+  <defs>
+    <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e2a3a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2d1f3d;stop-opacity:1" />
+    </linearGradient>
+    <pattern id="dots" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="20" r="1" fill="#c4a35a" opacity="0.15"/>
+    </pattern>
+  </defs>
+  <rect width="1440" height="640" fill="url(#heroGrad)"/>
+  <rect width="1440" height="640" fill="url(#dots)"/>
+  <!-- Decorative frame -->
+  <rect x="60" y="40" width="1320" height="560" fill="none" stroke="#c4a35a" stroke-width="1" opacity="0.3"/>
+  <rect x="70" y="50" width="1300" height="540" fill="none" stroke="#c4a35a" stroke-width="0.5" opacity="0.2"/>
+  <!-- Corner ornaments -->
+  <g stroke="#c4a35a" stroke-width="1.5" fill="none" opacity="0.5">
+    <path d="M60,80 L60,40 L100,40"/>
+    <path d="M1380,40 L1380,40 L1340,40"/>
+    <path d="M1380,40 L1380,80"/>
+    <path d="M60,560 L60,600 L100,600"/>
+    <path d="M1380,600 L1340,600"/>
+    <path d="M1380,560 L1380,600"/>
+  </g>
+  <!-- Fleur-de-lis decorative element -->
+  <g transform="translate(720,320)" fill="#c4a35a" opacity="0.08">
+    <ellipse cx="0" cy="-40" rx="12" ry="25"/>
+    <ellipse cx="-25" cy="-20" rx="12" ry="20" transform="rotate(-30)"/>
+    <ellipse cx="25" cy="-20" rx="12" ry="20" transform="rotate(30)"/>
+    <rect x="-4" y="-5" width="8" height="35"/>
+    <ellipse cx="0" cy="35" rx="15" ry="8"/>
+  </g>
+</svg>

@@ -2,6 +2,7 @@
  * Main.js Unit Tests
  * Following TESTING_STRATEGY.md
  */
+/* global debounce, throttle, initHeader, initMobileMenu, initSmoothScroll, initContactForm */
 
 describe('Utility Functions', () => {
   describe('debounce', () => {
@@ -177,7 +178,7 @@ describe('Error Handling', () => {
     window.dispatchEvent(
       new ErrorEvent('error', {
         error: new Error('Test error'),
-      })
+      }),
     );
 
     expect(consoleSpy).toHaveBeenCalled();
@@ -191,7 +192,7 @@ describe('Error Handling', () => {
     window.dispatchEvent(
       new PromiseRejectionEvent('unhandledrejection', {
         reason: 'Test rejection',
-      })
+      }),
     );
 
     expect(consoleSpy).toHaveBeenCalled();

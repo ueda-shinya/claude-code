@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#ede7db"/>
+  <!-- Chef hat -->
+  <ellipse cx="200" cy="140" r="55" fill="#f7f3ec" stroke="#c4a35a" stroke-width="1.5"/>
+  <rect x="152" y="135" width="96" height="50" fill="#f7f3ec"/>
+  <rect x="148" y="183" width="104" height="12" rx="2" fill="#e8e0d0" stroke="#c4a35a" stroke-width="1"/>
+  <!-- Face -->
+  <circle cx="200" cy="220" r="45" fill="#d4a574"/>
+  <circle cx="186" cy="215" r="4" fill="#2a2520"/>
+  <circle cx="214" cy="215" r="4" fill="#2a2520"/>
+  <path d="M188,232 Q200,242 212,232" stroke="#2a2520" stroke-width="2" fill="none"/>
+  <!-- Body / jacket -->
+  <path d="M155,265 Q140,280 135,340 L265,340 Q260,280 245,265 Q220,258 200,260 Q180,258 155,265Z" fill="#f7f3ec" stroke="#c4a35a" stroke-width="1"/>
+  <line x1="200" y1="262" x2="200" y2="340" stroke="#c4a35a" stroke-width="1"/>
+  <!-- Buttons -->
+  <circle cx="200" cy="285" r="3" fill="#c4a35a"/>
+  <circle cx="200" cy="300" r="3" fill="#c4a35a"/>
+  <circle cx="200" cy="315" r="3" fill="#c4a35a"/>
+  <text x="200" y="375" text-anchor="middle" fill="#6b5f54" font-family="Georgia, serif" font-size="13" font-style="italic">Chef Éric Dubois</text>
+</svg>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Le Jardin Françaisへのご予約・お問い合わせ。特別なお食事のご要望もお気軽にどうぞ。">
+  <title>Réservation | Le Jardin Français — 本格フランス料理</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="l-header" id="header">
+    <div class="l-header__inner l-container">
+      <a href="index.html" class="l-header__logo" aria-label="Le Jardin Français トップへ">
+        <span class="l-header__logo-fr">Le Jardin Français</span>
+        <span class="l-header__logo-sub">AZABU-JUBAN · TOKYO</span>
+      </a>
+      <nav class="l-header__nav" id="globalNav" aria-label="グローバルナビゲーション">
+        <ul class="l-nav">
+          <li class="l-nav__item"><a href="index.html" class="l-nav__link">Home</a></li>
+          <li class="l-nav__item"><a href="menu.html" class="l-nav__link">Menu</a></li>
+          <li class="l-nav__item"><a href="about.html" class="l-nav__link">Notre Histoire</a></li>
+          <li class="l-nav__item"><a href="access.html" class="l-nav__link">Accès</a></li>
+          <li class="l-nav__item"><a href="contact.html" class="l-nav__link is-active c-button c-button--nav">Réservation</a></li>
+        </ul>
+      </nav>
+      <button class="c-hamburger" id="hamburger" aria-expanded="false" aria-controls="globalNav" aria-label="メニューを開く">
+        <span class="c-hamburger__line"></span>
+        <span class="c-hamburger__line"></span>
+        <span class="c-hamburger__line"></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="l-page-hero">
+    <div class="l-container">
+      <p class="c-section-eyebrow">Contact &amp; Booking</p>
+      <h1 class="c-page-title">Réservation</h1>
+    </div>
+  </div>
+
+  <main class="l-main" id="main">
+
+    <section class="p-contact l-section">
+      <div class="l-container">
+        <div class="p-contact__inner">
+
+          <!-- Form -->
+          <div class="p-contact__form-wrap">
+            <h2 class="p-contact__heading">ご予約・お問い合わせフォーム</h2>
+            <p class="p-contact__lead">以下のフォームにご記入の上、送信してください。確認後、2営業日以内にご連絡いたします。<br>お急ぎの方はお電話でのご連絡をお勧めします。</p>
+
+            <div id="formStatus" class="c-form-status" role="alert" aria-live="polite" aria-atomic="true"></div>
+
+            <form id="contactForm" class="p-reservation-form" novalidate>
+              <div class="p-reservation-form__row p-reservation-form__row--half">
+                <div class="c-form-group">
+                  <label for="name" class="c-form-label">お名前 <span class="c-form-required" aria-label="必須">*</span></label>
+                  <input type="text" id="name" name="name" class="c-form-input" placeholder="山田 太郎" autocomplete="name" required aria-required="true">
+                </div>
+                <div class="c-form-group">
+                  <label for="name-kana" class="c-form-label">フリガナ</label>
+                  <input type="text" id="name-kana" name="name_kana" class="c-form-input" placeholder="ヤマダ タロウ" autocomplete="off">
+                </div>
+              </div>
+              <div class="p-reservation-form__row p-reservation-form__row--half">
+                <div class="c-form-group">
+                  <label for="email" class="c-form-label">メールアドレス <span class="c-form-required" aria-label="必須">*</span></label>
+                  <input type="email" id="email" name="email" class="c-form-input" placeholder="example@email.com" autocomplete="email" required aria-required="true">
+                </div>
+                <div class="c-form-group">
+                  <label for="phone" class="c-form-label">電話番号</label>
+                  <input type="tel" id="phone" name="phone" class="c-form-input" placeholder="090-0000-0000" autocomplete="tel">
+                </div>
+              </div>
+              <div class="p-reservation-form__row p-reservation-form__row--three">
+                <div class="c-form-group">
+                  <label for="date" class="c-form-label">ご希望日 <span class="c-form-required" aria-label="必須">*</span></label>
+                  <input type="date" id="date" name="date" class="c-form-input" required aria-required="true">
+                </div>
+                <div class="c-form-group">
+                  <label for="time" class="c-form-label">ご希望時間 <span class="c-form-required" aria-label="必須">*</span></label>
+                  <select id="time" name="time" class="c-form-select" required aria-required="true">
+                    <option value="">選択してください</option>
+                    <optgroup label="ランチ">
+                      <option value="12:00">12:00</option>
+                      <option value="12:30">12:30</option>
+                      <option value="13:00">13:00</option>
+                      <option value="13:30">13:30</option>
+                    </optgroup>
+                    <optgroup label="ディナー">
+                      <option value="18:00">18:00</option>
+                      <option value="18:30">18:30</option>
+                      <option value="19:00">19:00</option>
+                      <option value="19:30">19:30</option>
+                      <option value="20:00">20:00</option>
+                      <option value="20:30">20:30</option>
+                    </optgroup>
+                  </select>
+                </div>
+                <div class="c-form-group">
+                  <label for="guests" class="c-form-label">人数 <span class="c-form-required" aria-label="必須">*</span></label>
+                  <select id="guests" name="guests" class="c-form-select" required aria-required="true">
+                    <option value="">選択</option>
+                    <option value="1">1名</option>
+                    <option value="2">2名</option>
+                    <option value="3">3名</option>
+                    <option value="4">4名</option>
+                    <option value="5">5名</option>
+                    <option value="6">6名</option>
+                    <option value="7">7名以上（要相談）</option>
+                  </select>
+                </div>
+              </div>
+              <div class="c-form-group">
+                <label for="course" class="c-form-label">ご希望コース</label>
+                <select id="course" name="course" class="c-form-select">
+                  <option value="">特に希望なし / アラカルト</option>
+                  <option value="dejeuner">ランチコース（¥5,500）</option>
+                  <option value="prestige">プレステージコース（¥12,000）</option>
+                  <option value="anniversaire">アニバーサリーコース（¥18,000）</option>
+                </select>
+              </div>
+              <div class="c-form-group">
+                <label for="occasion" class="c-form-label">ご利用目的・ご要望</label>
+                <textarea id="occasion" name="message" class="c-form-textarea" rows="5" placeholder="記念日・アレルギー・席のご要望など、お気軽にご記入ください。"></textarea>
+              </div>
+              <div class="c-form-group c-form-group--checkbox">
+                <label class="c-form-checkbox">
+                  <input type="checkbox" name="privacy" required aria-required="true">
+                  <span class="c-form-checkbox__label"><a href="#" class="c-form-link">プライバシーポリシー</a>に同意する <span class="c-form-required" aria-label="必須">*</span></span>
+                </label>
+              </div>
+              <div class="p-reservation-form__submit">
+                <button type="submit" class="c-button c-button--primary c-button--lg c-button--full" id="submitBtn">
+                  送信する
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Sidebar Info -->
+          <aside class="p-contact__sidebar">
+            <div class="p-contact__info-box">
+              <h3 class="p-contact__info-title">お電話でのご予約</h3>
+              <p class="p-contact__tel-num"><a href="tel:0312345678">03-1234-5678</a></p>
+              <p class="p-contact__tel-hours">受付：11:00〜21:00<br>（定休日除く）</p>
+            </div>
+            <div class="p-contact__info-box">
+              <h3 class="p-contact__info-title">営業時間</h3>
+              <dl class="p-contact__hours">
+                <dt>Lunch</dt>
+                <dd>12:00 – 14:30<br><small>L.O. 14:00</small></dd>
+                <dt>Dinner</dt>
+                <dd>18:00 – 22:30<br><small>L.O. 21:00</small></dd>
+                <dt>定休日</dt>
+                <dd>毎週月曜日<br>第1・3火曜日</dd>
+              </dl>
+            </div>
+            <div class="p-contact__info-box">
+              <h3 class="p-contact__info-title">特別なご要望</h3>
+              <p>ウェディング、誕生日、記念日など特別なお食事の演出も承ります。お気軽にご相談ください。</p>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="l-footer">
+    <div class="l-container">
+      <div class="l-footer__inner">
+        <div class="l-footer__brand">
+          <p class="l-footer__logo">Le Jardin Français</p>
+          <p class="l-footer__tagline">パリの風を感じる、本格フランス料理</p>
+        </div>
+        <nav class="l-footer__nav" aria-label="フッターナビゲーション">
+          <ul class="l-footer__links">
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">Notre Histoire</a></li>
+            <li><a href="access.html">Accès</a></li>
+            <li><a href="contact.html">Réservation</a></li>
+          </ul>
+        </nav>
+        <address class="l-footer__address">
+          〒106-0045 東京都港区麻布十番2-1-5<br>
+          <a href="tel:0312345678">03-1234-5678</a>
+        </address>
+      </div>
+      <div class="l-footer__bottom">
+        <p class="l-footer__copy">&copy; 2024 Le Jardin Français. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

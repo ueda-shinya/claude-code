@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Le Jardin Français — パリの風を感じる本格フランス料理。厳選素材と伝統技法が織りなす至高のひとときを、東京・麻布十番にてご提供しています。">
+  <meta property="og:title" content="Le Jardin Français — 本格フランス料理">
+  <meta property="og:description" content="パリの風を感じる本格フランス料理。厳選素材と伝統技法が織りなす至高のひとときを。">
+  <meta property="og:type" content="website">
+  <title>Le Jardin Français — 本格フランス料理 | 麻布十番</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="l-header" id="header">
+    <div class="l-header__inner l-container">
+      <a href="index.html" class="l-header__logo" aria-label="Le Jardin Français トップへ">
+        <span class="l-header__logo-fr">Le Jardin Français</span>
+        <span class="l-header__logo-sub">AZABU-JUBAN · TOKYO</span>
+      </a>
+      <nav class="l-header__nav" id="globalNav" aria-label="グローバルナビゲーション">
+        <ul class="l-nav">
+          <li class="l-nav__item"><a href="index.html" class="l-nav__link is-active">Home</a></li>
+          <li class="l-nav__item"><a href="menu.html" class="l-nav__link">Menu</a></li>
+          <li class="l-nav__item"><a href="about.html" class="l-nav__link">Notre Histoire</a></li>
+          <li class="l-nav__item"><a href="access.html" class="l-nav__link">Accès</a></li>
+          <li class="l-nav__item"><a href="contact.html" class="l-nav__link c-button c-button--nav">Réservation</a></li>
+        </ul>
+      </nav>
+      <button class="c-hamburger" id="hamburger" aria-expanded="false" aria-controls="globalNav" aria-label="メニューを開く">
+        <span class="c-hamburger__line"></span>
+        <span class="c-hamburger__line"></span>
+        <span class="c-hamburger__line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="l-hero" aria-label="ヒーローセクション">
+    <div class="l-hero__bg">
+      <img src="images/hero-bg.svg" alt="" role="presentation" width="1440" height="640">
+    </div>
+    <div class="l-hero__content l-container">
+      <p class="c-hero__eyebrow">Bienvenue</p>
+      <h1 class="c-hero__title">Le Jardin Français</h1>
+      <p class="c-hero__subtitle">ル・ジャルダン・フランセ</p>
+      <p class="c-hero__description">パリの風を感じる、本格フランス料理<br>厳選素材と伝統技法が織りなす至高のひとときを</p>
+      <div class="c-hero__actions">
+        <a href="menu.html" class="c-button c-button--primary">メニューを見る</a>
+        <a href="contact.html" class="c-button c-button--outline">ご予約はこちら</a>
+      </div>
+    </div>
+    <a href="#featured" class="c-hero__scroll" aria-label="下へスクロール">
+      <span class="c-hero__scroll-line"></span>
+      <span class="c-hero__scroll-text">Scroll</span>
+    </a>
+  </section>
+
+  <!-- ========== MAIN ========== -->
+  <main class="l-main" id="main">
+
+    <!-- Signature Dishes -->
+    <section class="p-featured l-section" id="featured">
+      <div class="l-container">
+        <header class="l-section__header">
+          <p class="c-section-eyebrow">Nos Spécialités</p>
+          <h2 class="c-section-title">シェフのおすすめ</h2>
+          <p class="c-section-desc">季節の最高食材と熟練の技が生み出す、当店自慢の一皿</p>
+        </header>
+        <div class="p-featured__grid">
+          <article class="c-card">
+            <div class="c-card__image-wrap">
+              <img src="images/placeholder-dish.svg" alt="ブッフ・ブルギニョン" class="c-card__image" loading="lazy" width="400" height="300">
+              <span class="c-card__badge">Plat Principal</span>
+            </div>
+            <div class="c-card__body">
+              <h3 class="c-card__title">Bœuf Bourguignon</h3>
+              <p class="c-card__name-ja">ブッフ・ブルギニョン</p>
+              <p class="c-card__desc">ブルゴーニュ産赤ワインで48時間じっくり煮込んだ牛ほほ肉。根菜とキノコの旨みが溶け込んだ伝統の味。</p>
+              <p class="c-card__price">¥3,800</p>
+            </div>
+          </article>
+          <article class="c-card">
+            <div class="c-card__image-wrap">
+              <img src="images/placeholder-dish.svg" alt="フォアグラのポワレ" class="c-card__image" loading="lazy" width="400" height="300">
+              <span class="c-card__badge">Entrée</span>
+            </div>
+            <div class="c-card__body">
+              <h3 class="c-card__title">Foie Gras Poêlé</h3>
+              <p class="c-card__name-ja">フォアグラのポワレ</p>
+              <p class="c-card__desc">フランス産フォアグラをバターでポワレ。イチジクのコンポートとバルサミコのソースが絶妙なハーモニーを奏でる。</p>
+              <p class="c-card__price">¥3,200</p>
+            </div>
+          </article>
+          <article class="c-card">
+            <div class="c-card__image-wrap">
+              <img src="images/placeholder-dish.svg" alt="クレーム・ブリュレ" class="c-card__image" loading="lazy" width="400" height="300">
+              <span class="c-card__badge">Dessert</span>
+            </div>
+            <div class="c-card__body">
+              <h3 class="c-card__title">Crème Brûlée</h3>
+              <p class="c-card__name-ja">クレーム・ブリュレ</p>
+              <p class="c-card__desc">マダガスカル産バニラを贅沢に使用。表面はパリッとしたキャラメルの香ばしさ、中はとろける濃厚カスタード。</p>
+              <p class="c-card__price">¥1,200</p>
+            </div>
+          </article>
+        </div>
+        <div class="u-text-center u-mt-xl">
+          <a href="menu.html" class="c-button c-button--secondary">フルメニューを見る</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="p-story l-section l-section--dark" aria-label="レストランのストーリー">
+      <div class="l-container">
+        <div class="p-story__inner">
+          <div class="p-story__image">
+            <img src="images/placeholder-interior.svg" alt="レストラン内観" loading="lazy" width="600" height="400">
+          </div>
+          <div class="p-story__content">
+            <p class="c-section-eyebrow c-section-eyebrow--light">Notre Histoire</p>
+            <h2 class="c-section-title c-section-title--light">私たちについて</h2>
+            <p class="p-story__text">1998年、パリのコルドン・ブルーで修業を積んだシェフ・エリック・デュボワが、東京・麻布十番にLe Jardin Françaisを開きました。</p>
+            <p class="p-story__text">「料理は人と人をつなぐ芸術」という信念のもと、フランスの食文化と日本の食材の出会いから生まれる新しい味わいを追求し続けています。</p>
+            <a href="about.html" class="c-button c-button--outline-light u-mt-lg">シェフのストーリーへ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Info Bar -->
+    <section class="p-infobar l-section" aria-label="店舗情報">
+      <div class="l-container">
+        <div class="p-infobar__grid">
+          <div class="p-infobar__item">
+            <span class="p-infobar__icon" aria-hidden="true">🕐</span>
+            <h3 class="p-infobar__label">営業時間</h3>
+            <p class="p-infobar__value">Lunch 12:00–14:30<br>Dinner 18:00–22:00</p>
+          </div>
+          <div class="p-infobar__item">
+            <span class="p-infobar__icon" aria-hidden="true">📅</span>
+            <h3 class="p-infobar__label">定休日</h3>
+            <p class="p-infobar__value">毎週月曜日<br>第1・3火曜日</p>
+          </div>
+          <div class="p-infobar__item">
+            <span class="p-infobar__icon" aria-hidden="true">📍</span>
+            <h3 class="p-infobar__label">アクセス</h3>
+            <p class="p-infobar__value">東京メトロ麻布十番駅<br>徒歩3分</p>
+          </div>
+          <div class="p-infobar__item">
+            <span class="p-infobar__icon" aria-hidden="true">📞</span>
+            <h3 class="p-infobar__label">ご予約</h3>
+            <p class="p-infobar__value"><a href="tel:0312345678" class="p-infobar__link">03-1234-5678</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reservation CTA -->
+    <section class="p-cta l-section" aria-label="予約CTA">
+      <div class="l-container u-text-center">
+        <p class="c-section-eyebrow">Réservation</p>
+        <h2 class="c-section-title">ご予約・お問い合わせ</h2>
+        <p class="p-cta__text">特別なひとときのために、スペシャルコースのご用意もございます。<br>ウェディングや誕生日など、各種お祝いにもご利用ください。</p>
+        <a href="contact.html" class="c-button c-button--primary c-button--lg">ご予約フォームへ</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="l-footer">
+    <div class="l-container">
+      <div class="l-footer__inner">
+        <div class="l-footer__brand">
+          <p class="l-footer__logo">Le Jardin Français</p>
+          <p class="l-footer__tagline">パリの風を感じる、本格フランス料理</p>
+        </div>
+        <nav class="l-footer__nav" aria-label="フッターナビゲーション">
+          <ul class="l-footer__links">
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">Notre Histoire</a></li>
+            <li><a href="access.html">Accès</a></li>
+            <li><a href="contact.html">Réservation</a></li>
+          </ul>
+        </nav>
+        <address class="l-footer__address">
+          〒106-0045 東京都港区麻布十番2-1-5<br>
+          <a href="tel:0312345678">03-1234-5678</a><br>
+          <a href="mailto:info@lejardin-francais.example">info@lejardin-francais.example</a>
+        </address>
+      </div>
+      <div class="l-footer__bottom">
+        <p class="l-footer__copy">&copy; 2024 Le Jardin Français. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

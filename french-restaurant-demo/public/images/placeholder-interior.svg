@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+  <defs>
+    <linearGradient id="wallGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#2d4159;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1e2a3a;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#wallGrad)"/>
+  <!-- Floor -->
+  <rect y="300" width="600" height="100" fill="#2a1f14"/>
+  <!-- Table -->
+  <rect x="180" y="240" width="240" height="12" rx="3" fill="#8b6914"/>
+  <rect x="210" y="252" width="10" height="50" fill="#6b5010"/>
+  <rect x="380" y="252" width="10" height="50" fill="#6b5010"/>
+  <!-- Tablecloth -->
+  <rect x="175" y="230" width="250" height="15" rx="2" fill="#f7f3ec"/>
+  <!-- Plates -->
+  <circle cx="240" cy="228" r="22" fill="#f0ebe0" stroke="#c4a35a" stroke-width="1"/>
+  <circle cx="240" cy="228" r="16" fill="#f7f3ec"/>
+  <circle cx="360" cy="228" r="22" fill="#f0ebe0" stroke="#c4a35a" stroke-width="1"/>
+  <circle cx="360" cy="228" r="16" fill="#f7f3ec"/>
+  <!-- Wine glasses -->
+  <path d="M290,180 L290,225 M280,225 L300,225" stroke="#c4a35a" stroke-width="1.5" fill="none"/>
+  <path d="M283,180 Q290,195 297,180Z" fill="#c4a35a" opacity="0.4"/>
+  <path d="M320,180 L320,225 M310,225 L330,225" stroke="#c4a35a" stroke-width="1.5" fill="none"/>
+  <path d="M313,180 Q320,195 327,180Z" fill="#7a1428" opacity="0.5"/>
+  <!-- Candle -->
+  <rect x="297" y="200" width="6" height="25" fill="#f7f3ec"/>
+  <ellipse cx="300" cy="198" rx="4" ry="2" fill="#c4a35a"/>
+  <path d="M300,190 Q302,195 300,198 Q298,195 300,190Z" fill="#f59e0b"/>
+  <!-- Wall art -->
+  <rect x="50" y="60" width="100" height="80" rx="2" fill="#f7f3ec" opacity="0.1" stroke="#c4a35a" stroke-width="1"/>
+  <rect x="450" y="60" width="100" height="80" rx="2" fill="#f7f3ec" opacity="0.1" stroke="#c4a35a" stroke-width="1"/>
+  <!-- Window -->
+  <rect x="230" y="30" width="140" height="120" rx="2" fill="#c4a35a" opacity="0.15" stroke="#c4a35a" stroke-width="1.5"/>
+  <line x1="300" y1="30" x2="300" y2="150" stroke="#c4a35a" stroke-width="1" opacity="0.5"/>
+  <line x1="230" y1="90" x2="370" y2="90" stroke="#c4a35a" stroke-width="1" opacity="0.5"/>
+  <text x="300" y="385" text-anchor="middle" fill="#c4a35a" font-family="Georgia, serif" font-size="12" font-style="italic" opacity="0.7">Salle de restaurant</text>
+</svg>

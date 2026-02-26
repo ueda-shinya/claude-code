@@ -2,7 +2,7 @@
 // - Provides extended matchers via @testing-library/jest-dom
 // - Loads demo site's main JS so global functions used in tests are defined
 
-const testingLibrary = require('@testing-library/jest-dom');
+require('@testing-library/jest-dom');
 
 const path = require('path');
 
