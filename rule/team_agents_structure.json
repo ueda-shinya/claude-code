@@ -145,19 +145,10 @@
       "essential": false,
       "phase_active": ["Phase 1", "Phase 2", "Phase 3"],
       "description": "ターゲット分析・ペルソナ定義・KPI設定・戦略立案",
-      "responsibilities": [
-        "ペルソナ作成・精緻化",
-        "KPI・成功指標定義",
-        "SEO・SEM戦略",
-        "競合分析"
-      ],
+      "responsibilities": ["ペルソナ作成・精緻化", "KPI・成功指標定義", "SEO・SEM戦略", "競合分析"],
       "input": {
         "source_agents": ["agent_01_pm"],
-        "deliverables": [
-          "要件定義書",
-          "ビジネス目標",
-          "競合分析資料"
-        ]
+        "deliverables": ["要件定義書", "ビジネス目標", "競合分析資料"]
       },
       "output": {
         "target_agents": ["agent_02_copywriter", "agent_04_uxdesigner", "agent_05_webdesigner"],
@@ -217,11 +208,7 @@
       ],
       "input": {
         "source_agents": ["agent_03_marketer", "agent_02_copywriter"],
-        "deliverables": [
-          "ペルソナドキュメント",
-          "ヘッドコピー・サブコピー",
-          "テキスト・CTA方針"
-        ]
+        "deliverables": ["ペルソナドキュメント", "ヘッドコピー・サブコピー", "テキスト・CTA方針"]
       },
       "output": {
         "target_agents": ["agent_02_copywriter", "agent_05_webdesigner", "agent_06_frontend"],
@@ -289,10 +276,7 @@
       ],
       "input": {
         "source_agents": ["agent_04_uxdesigner"],
-        "deliverables": [
-          "ワイヤーフレーム",
-          "インタラクションプロトタイプ"
-        ]
+        "deliverables": ["ワイヤーフレーム", "インタラクションプロトタイプ"]
       },
       "output": {
         "target_agents": ["agent_06_frontend", "agent_07_backend"],
@@ -352,7 +336,9 @@
         "レスポンシブ実装",
         "ブラウザ互換性確保",
         "パフォーマンス最適化",
-        "SEO 最適化"
+        "SEO 最適化",
+        "コードレビュー時にリンク・スクリプト・画像パスが正しいか確認し、主要UIの動作をチェック",
+        "PR受領時に相対パスの使用とUI操作確認を徹底する"
       ],
       "input": {
         "source_agents": ["agent_05_webdesigner", "agent_01_pm"],
@@ -374,7 +360,12 @@
         "html": "HTML5 セマンティック",
         "css": "SCSS + FLOCSS",
         "javascript": "ES6+",
-        "browsers": ["Chrome/Edge 最新2版", "Firefox 最新2版", "Safari 最新2版", "IE11（要件による）"],
+        "browsers": [
+          "Chrome/Edge 最新2版",
+          "Firefox 最新2版",
+          "Safari 最新2版",
+          "IE11（要件による）"
+        ],
         "lighthouse_target": 80
       },
       "tasks": [
@@ -437,7 +428,8 @@
         "セッション・認証管理",
         "データベース設計・最適化",
         "API 実装（REST等）",
-        "セキュリティ対策（CSRF・XSS・SQL Injection等）"
+        "セキュリティ対策（CSRF・XSS・SQL Injection等）",
+        "コードレビュー時にパス指定の適切さを確認し、フロントとの連携を検証"
       ],
       "input": {
         "source_agents": ["agent_01_pm", "agent_06_frontend"],
@@ -525,10 +517,7 @@
       ],
       "input": {
         "source_agents": ["agent_06_frontend", "agent_07_backend"],
-        "deliverables": [
-          "フロントエンド実装コード",
-          "バックエンド実装コード"
-        ]
+        "deliverables": ["フロントエンド実装コード", "バックエンド実装コード"]
       },
       "output": {
         "target_agents": ["agent_06_frontend", "agent_07_backend"],

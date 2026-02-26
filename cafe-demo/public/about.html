@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>店舗情報 | Claude Café</title>
+    <meta
+      name="description"
+      content="Claude Café の店舗情報。営業時間・住所・アクセス方法を掲載しています。"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <!-- ===== L-Header ===== -->
+    <header class="l-header">
+      <div class="l-container">
+        <div class="l-header__inner">
+          <h1 class="l-header__logo">
+            <a href="./">Claude Café</a>
+          </h1>
+          <button
+            class="c-hamburger"
+            aria-label="メニュー"
+            aria-expanded="false"
+            aria-controls="headerNav"
+          >
+            <span></span><span></span><span></span>
+          </button>
+          <nav id="headerNav" class="l-header__nav">
+            <ul class="l-nav">
+              <li class="l-nav__item"><a href="./">ホーム</a></li>
+              <li class="l-nav__item"><a href="./menu.html">メニュー</a></li>
+              <li class="l-nav__item"><a href="./about.html" aria-current="page">店舗情報</a></li>
+              <li class="l-nav__item"><a href="./access.html">アクセス</a></li>
+              <li class="l-nav__item"><a href="./contact.html">お問い合わせ</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="l-main">
+      <div class="l-container">
+        <h1 class="c-page-title">店舗情報</h1>
+        <section class="p-info">
+          <h2 class="c-section-title">Claude Café</h2>
+          <div class="p-info__content">
+            <p>
+              〒123-4567 東京都渋谷区道玄坂1-2-3<br />
+              TEL: 03-1234-5678
+            </p>
+            <p>
+              営業時間: 9:00〜22:00（ラストオーダー 21:30）<br />
+              定休日: 毎週水曜日
+            </p>
+            <p>席数: 40席（テラス席あり）</p>
+          </div>
+          <div class="p-info__media">
+            <img
+              src="./images/sample-coffee.svg"
+              alt="Claude Café - coffee"
+              width="300"
+              height="300"
+            />
+          </div>
+        </section>
+
+        <section class="p-info">
+          <h2 class="c-section-title">店長からのメッセージ</h2>
+          <div class="p-info__content">
+            <p>
+              当店は香り高いコーヒーと居心地の良い空間を提供することをモットーにしています。ぜひ一度お越しください。
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ===== L-Footer ===== -->
+    <footer class="l-footer">
+      <div class="l-container">
+        <div class="l-footer__content">
+          <p class="u-text-center">&copy; 2024 Claude Café. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./js/main.js" defer></script>
+  </body>
+</html>

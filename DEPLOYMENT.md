@@ -345,7 +345,7 @@ header('Access-Control-Allow-Credentials: true');
 ```html
 <!-- キャッシュバスタ付きファイル名 -->
 <link rel="stylesheet" href="/css/style.css?v=<?php echo filemtime('public/css/style.css'); ?>">
-<script src="/js/main.js?v=<?php echo filemtime('public/js/main.js'); ?>"></script>
+<script src="./js/main.js?v=<?php echo filemtime('public/js/main.js'); ?></script>
 ```
 
 ---

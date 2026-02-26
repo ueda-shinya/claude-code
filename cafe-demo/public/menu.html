@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>メニュー | Claude Café</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <!-- ===== L-Header ===== -->
+    <header class="l-header">
+      <div class="l-container">
+        <div class="l-header__inner">
+          <h1 class="l-header__logo">
+            <a href="./">Claude Café</a>
+          </h1>
+          <button
+            class="c-hamburger"
+            aria-label="メニュー"
+            aria-expanded="false"
+            aria-controls="headerNav"
+          >
+            <span></span><span></span><span></span>
+          </button>
+          <nav id="headerNav" class="l-header__nav">
+            <ul class="l-nav">
+              <li class="l-nav__item"><a href="./">ホーム</a></li>
+              <li class="l-nav__item"><a href="./menu.html" aria-current="page">メニュー</a></li>
+              <li class="l-nav__item"><a href="./about.html">店舗情報</a></li>
+              <li class="l-nav__item"><a href="./access.html">アクセス</a></li>
+              <li class="l-nav__item"><a href="./contact.html">お問い合わせ</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== L-Main ===== -->
+    <main class="l-main">
+      <div class="l-container">
+        <h1 class="c-page-title">メニュー</h1>
+        <div class="c-hero">
+          <img
+            src="./images/hero-banner.svg"
+            alt="Claude Café - hero"
+            style="width: 100%; height: auto"
+          />
+        </div>
+
+        <!-- Coffee Section -->
+        <section class="p-menu-section">
+          <h2 class="c-section-title">コーヒー</h2>
+          <div class="p-menu-items">
+            <div class="c-menu-item">
+              <div class="c-menu-item__header">
+                <h3 class="c-menu-item__name">エスプレッソ</h3>
+                <span class="c-menu-item__price">¥450</span>
+              </div>
+              <p class="c-menu-item__description">
+                イタリア産の豆を使用した本格的なエスプレッソ。濃厚でリッチな味わい。
+              </p>
+            </div>
+
+            <div class="c-menu-item">
+              <div class="c-menu-item__header">
+                <h3 class="c-menu-item__name">カプチーノ</h3>
+                <span class="c-menu-item__price">¥550</span>
+              </div>
+              <p class="c-menu-item__description">
+                エスプレッソと蒸したミルクを組み合わせた、イタリアンスタイルの一杯。
+              </p>
+            </div>
+
+            <div class="c-menu-item">
+              <div class="c-menu-item__header">
+                <h3 class="c-menu-item__name">カフェラッテ</h3>
+                <span class="c-menu-item__price">¥550</span>
+              </div>
+              <p class="c-menu-item__description">
+                エスプレッソとたっぷりのグilled ミルク。マイルドな味わい。
+              </p>
+            </div>
+
+            <div class="c-menu-item">
+              <div class="c-menu-item__header">
+                <h3 class="c-menu-item__name">ハンドドリップコーヒー</h3>
+                <span class="c-menu-item__price">¥650</span>
+              </div>
+              <p class="c-menu-item__description">
+                一杯ずつ丁寧に淹れた、本格派向けのコーヒー。香り豊か。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tea Section -->
+        <section class="p-menu-section">
+          <h2 class="c-section-title">紅茶</h2>
+          <div class="p-menu-items">
+            <div class="c-menu-item">
+              <div class="c-menu-item__header">
+                <h3 class="c-menu-item__name">アールグレイ</h3>
+                <span class="c-menu-item__price">¥500</span>
+              </div>
+              <p class="c-menu-item__description">ベルガモットの香りが特徴のクラシックな紅茶。</p>
+            </div>
+
+            <div class="c-menu-item">
+              <div class="c-menu-item__header">
+                <h3 class="c-menu-item__name">ダージリン</h3>
+                <span class="c-menu-item__price">¥500</span>
+              </div>
+              <p class="c-menu-item__description">爽やかで上品な香りの、紅茶の王様。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dessert Section -->
+        <section class="p-menu-section">
+          <h2 class="c-section-title">デザート</h2>
+          <div class="p-menu-items">
+            <div class="c-menu-item">
+              <div class="c-menu-item__header">
+                <h3 class="c-menu-item__name">チョコレートケーキ</h3>
+                <span class="c-menu-item__price">¥650</span>
+              </div>
+              <p class="c-menu-item__description">
+                濃厚なベルギーチョコレートを使用したケーキ。毎日焼き立て。
+              </p>
+            </div>
+
+            <div class="c-menu-item">
+              <div class="c-menu-item__header">
+                <h3 class="c-menu-item__name">ティラミス</h3>
+                <span class="c-menu-item__price">¥700</span>
+              </div>
+              <p class="c-menu-item__description">
+                マスカルポーネとココアの層状デザート。イタリアンスタイル。
+              </p>
+            </div>
+
+            <div class="c-menu-item">
+              <div class="c-menu-item__header">
+                <h3 class="c-menu-item__name">フルーツタルト</h3>
+                <span class="c-menu-item__price">¥750</span>
+              </div>
+              <p class="c-menu-item__description">
+                旬のフルーツを使用した、見た目も華やかなタルト。
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ===== L-Footer ===== -->
+    <footer class="l-footer">
+      <div class="l-container">
+        <div class="l-footer__content">
+          <p class="u-text-center">&copy; 2024 Claude Café. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./js/main.js" defer></script>
+  </body>
+</html>

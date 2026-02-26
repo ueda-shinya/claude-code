@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>アクセス | Claude Café</title>
+    <meta
+      name="description"
+      content="Claude Café へのアクセス情報。地図、最寄り駅、駐車場のご案内。"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <!-- ===== L-Header ===== -->
+    <header class="l-header">
+      <div class="l-container">
+        <div class="l-header__inner">
+          <h1 class="l-header__logo">
+            <a href="./">Claude Café</a>
+          </h1>
+          <button
+            class="c-hamburger"
+            aria-label="メニュー"
+            aria-expanded="false"
+            aria-controls="headerNav"
+          >
+            <span></span><span></span><span></span>
+          </button>
+          <nav id="headerNav" class="l-header__nav">
+            <ul class="l-nav">
+              <li class="l-nav__item"><a href="./">ホーム</a></li>
+              <li class="l-nav__item"><a href="./menu.html">メニュー</a></li>
+              <li class="l-nav__item"><a href="./about.html">店舗情報</a></li>
+              <li class="l-nav__item"><a href="./access.html" aria-current="page">アクセス</a></li>
+              <li class="l-nav__item"><a href="./contact.html">お問い合わせ</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="l-main">
+      <div class="l-container">
+        <h1 class="c-page-title">アクセス</h1>
+        <section class="p-info">
+          <h2 class="c-section-title">所在地</h2>
+          <div class="p-info__media">
+            <img
+              src="./images/placeholder-300x200.svg"
+              alt="地図プレースホルダー"
+              width="300"
+              height="200"
+            />
+          </div>
+          <div class="p-info__content">
+            <p>東京都渋谷区道玄坂1-2-3</p>
+            <p>最寄り駅: 渋谷駅（徒歩5分）</p>
+            <p>駐車場: 近隣コインパーキングをご利用ください</p>
+          </div>
+        </section>
+
+        <section class="p-info">
+          <h2 class="c-section-title">地図</h2>
+          <div class="p-info__content">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3240.1234567890123!2d139.699!3d35.658!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188ef...!2z5pel5pys..."
+              width="100%"
+              height="450"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+            ></iframe>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ===== L-Footer ===== -->
+    <footer class="l-footer">
+      <div class="l-container">
+        <div class="l-footer__content">
+          <p class="u-text-center">&copy; 2024 Claude Café. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./js/main.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Claude Café - 居心地の良いカフェ</title>
+    <meta
+      name="description"
+      content="落ち着いた雰囲気と本格的なコーヒーを提供するカフェ。フリーWiFi完備。"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <!-- ===== L-Header ===== -->
+    <header class="l-header">
+      <div class="l-container">
+        <div class="l-header__inner">
+          <h1 class="l-header__logo">
+            <a href="./">Claude Café</a>
+          </h1>
+          <button
+            class="c-hamburger"
+            aria-label="メニュー"
+            aria-expanded="false"
+            aria-controls="headerNav"
+          >
+            <span></span><span></span><span></span>
+          </button>
+          <nav id="headerNav" class="l-header__nav">
+            <ul class="l-nav">
+              <li class="l-nav__item"><a href="./" aria-current="page">ホーム</a></li>
+              <li class="l-nav__item"><a href="./menu.html">メニュー</a></li>
+              <li class="l-nav__item"><a href="./about.html">店舗情報</a></li>
+              <li class="l-nav__item"><a href="./access.html">アクセス</a></li>
+              <li class="l-nav__item"><a href="./contact.html">お問い合わせ</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== L-Hero ===== -->
+    <section class="l-hero">
+      <div class="l-hero__content">
+        <h2 class="c-hero__title">居心地の良いカフェ</h2>
+        <p class="c-hero__description">本格的なコーヒーとゆったりとした時間を提供します</p>
+        <a href="./menu.html" class="c-button c-button--primary">メニューを見る</a>
+      </div>
+    </section>
+
+    <!-- ===== L-Main ===== -->
+    <main class="l-main">
+      <div class="l-container">
+        <!-- Featured Section -->
+        <section class="p-featured">
+          <h2 class="c-section-title">おすすめ</h2>
+          <div class="p-featured__grid">
+            <article class="c-card">
+              <div class="c-card__image">
+                <img src="./images/coffee.jpg" alt="本格エスプレッソ" width="300" height="200" />
+              </div>
+              <div class="c-card__content">
+                <h3 class="c-card__title">本格エスプレッソ</h3>
+                <p class="c-card__description">
+                  イタリア産の豆を使用した本格的なエスプレッソ。濃厚でリッチな味わい。
+                </p>
+              </div>
+            </article>
+
+            <article class="c-card">
+              <div class="c-card__image">
+                <img src="./images/dessert.jpg" alt="手作りデザート" width="300" height="200" />
+              </div>
+              <div class="c-card__content">
+                <h3 class="c-card__title">手作りデザート</h3>
+                <p class="c-card__description">
+                  毎日焼き上げるケーキやビスケット。コーヒーとの相性抜群。
+                </p>
+              </div>
+            </article>
+
+            <article class="c-card">
+              <div class="c-card__image">
+                <img src="./images/wifi.jpg" alt="フリーWiFi" width="300" height="200" />
+              </div>
+              <div class="c-card__content">
+                <h3 class="c-card__title">フリーWiFi完備</h3>
+                <p class="c-card__description">高速WiFiで、ノマドワークや勉強に最適。電源完備。</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Info Section -->
+        <section class="p-info">
+          <h2 class="c-section-title">Claude Caféについて</h2>
+          <div class="p-info__content">
+            <p>
+              Claude
+              Caféは、2024年にオープンした隠れ家的なカフェです。落ち着いた雰囲気と本格的なコーヒーを求める多くのお客様にご愛用いただいています。
+            </p>
+            <p>
+              店主が自ら厳選した豆を使用し、毎日丁寧にコーヒーを淹れています。また、パティシエによる手作りデザートも好評です。
+            </p>
+            <p>フリーWiFiと電源完備なので、仕事や勉強の場としてもご利用いただけます。</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ===== L-Footer ===== -->
+    <footer class="l-footer">
+      <div class="l-container">
+        <div class="l-footer__content">
+          <p class="u-text-center">&copy; 2024 Claude Café. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./js/main.js" defer></script>
+  </body>
+</html>
